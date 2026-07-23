@@ -1,0 +1,18 @@
+# =====================================================================
+#  rclone.conf  —  ตั้งค่าเชื่อม Cloudflare R2 (S3-compatible)
+# ---------------------------------------------------------------------
+#  1) copy ไฟล์นี้เป็น rclone.conf (ตัดคำว่า .example ออก)
+#  2) เอาค่าจาก Cloudflare Dashboard > R2 > Manage R2 API Tokens
+#     - Access Key ID / Secret Access Key  (สร้าง API token แบบ R2)
+#     - Account ID  (อยู่หน้า R2 overview, เอาไปใส่ใน endpoint)
+#  3) endpoint รูปแบบ:  https://<ACCOUNT_ID>.r2.cloudflarestorage.com
+# =====================================================================
+[r2]
+type = s3
+provider = Cloudflare
+access_key_id = YOUR_R2_ACCESS_KEY_ID
+secret_access_key = YOUR_R2_SECRET_ACCESS_KEY
+endpoint = https://YOUR_ACCOUNT_ID.r2.cloudflarestorage.com
+acl = private
+# R2 ใช้ region "auto"
+region = auto

@@ -1,0 +1,28 @@
+# =====================================================================
+#  Caddyfile  —  reverse proxy + HTTPS อัตโนมัติ (Let's Encrypt)
+# ---------------------------------------------------------------------
+#  แก้ plane.example.com เป็นโดเมนจริง และ you@example.com เป็นอีเมลจริง
+#  Caddy จะขอ/ต่ออายุใบ SSL ให้เองอัตโนมัติ (ต้องชี้ DNS A record มาที่
+#  IP เครื่อง และเปิดพอร์ต 80, 443)
+# =====================================================================
+
+{
+	# อีเมลสำหรับแจ้งเตือนใบรับรอง Let's Encrypt
+	email you@example.com
+}
+
+plane.example.com {
+	# ส่งต่อทุก request ไปให้ Plane proxy (คอนเทนเนอร์ proxy) ที่ localhost:8080
+	reverse_proxy 127.0.0.1:8080
+
+	# เพิ่มขนาดไฟล์อัปโหลดสูงสุด (ให้สอดคล้องกับ FILE_SIZE_LIMIT ใน plane.env)
+	request_body {
+		max_size 100MB
+	}
+
+	encode gzip zstd
+
+	log {
+		output file /var/log/caddy/plane-access.log
+	}
+}
